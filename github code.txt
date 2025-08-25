@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>eIFU Services | MakroCare</title>
+  <meta name="description" content="End‑to‑end electronic Instructions for Use (eIFU) services for medical devices: strategy, compliant hosting, translations, labeling support, and maintenance." />
+  <style>
+    :root{
+      --mc-primary:#0d6efd;      /* Accent */
+      --mc-primary-600:#0b5ed7;
+      --mc-dark:#0f172a;         /* Headings */
+      --mc-text:#334155;         /* Body */
+      --mc-muted:#6b7280;        /* Muted */
+      --mc-bg:#f8fafc;           /* Page background */
+      --mc-card:#ffffff;         /* Card background */
+      --mc-border:#e5e7eb;       /* Hairlines */
+      --radius:16px;
+      --shadow:0 10px 30px rgba(0,0,0,.08);
+    }
+    /* Global reset */
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,"Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji";color:var(--mc-text);background:var(--mc-bg);line-height:1.65}
+    img{max-width:100%;display:block;height:auto}
+    a{color:var(--mc-primary);text-decoration:none}
+    a:hover{color:var(--mc-primary-600);text-decoration:underline}
+    h1,h2,h3{color:var(--mc-dark);line-height:1.2;margin:0 0 .5rem}
+    h1{font-size:clamp(2rem,5vw,3rem)}
+    h2{font-size:clamp(1.5rem,3.2vw,2rem)}
+    h3{font-size:clamp(1.125rem,2.4vw,1.25rem)}
+    p{margin:.25rem 0 1rem}
+    .container{width:min(1200px,92vw);margin-inline:auto}
+
+    /* Header */
+    header{
+      position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--mc-border);
+      backdrop-filter:saturate(180%) blur(8px)
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+    .brand{display:flex;align-items:center;gap:.75rem;font-weight:700;color:var(--mc-dark)}
+    .brand .logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--mc-primary),#34aadc)}
+    .nav a.btn{display:inline-block;padding:.65rem 1rem;border-radius:999px;background:var(--mc-primary);color:#fff;font-weight:600;box-shadow:var(--shadow)}
+    .nav a.btn:hover{background:var(--mc-primary-600);text-decoration:none}
+    .nav-links{display:flex;gap:1rem;flex-wrap:wrap}
+    .nav-links a{color:var(--mc-dark);font-weight:600}
+
+    /* Hero */
+    .hero{position:relative;isolation:isolate}
+    .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(13,110,253,.15),transparent 60%),
+      radial-gradient(800px 400px at -10% 20%,rgba(52,170,220,.15),transparent 60%);z-index:-1}
+    .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding:4rem 0}
+    .badge{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:999px;padding:.35rem .75rem;margin-bottom:.75rem}
+    .hero p.lead{font-size:1.125rem;color:#1f2937}
+    .hero .card{background:var(--mc-card);border:1px solid var(--mc-border);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow)}
+
+    /* Section helpers */
+    section{padding:3.5rem 0}
+    .grid{display:grid;gap:1.25rem}
+    .cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media (max-width:900px){
+      .hero .wrap{grid-template-columns:1fr}
+      .cols-3{grid-template-columns:1fr}
+      .cols-2{grid-template-columns:1fr}
+    }
+
+    .card{background:var(--mc-card);border:1px solid var(--mc-border);border-radius:var(--radius);padding:1.25rem}
+    .icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#eff6ff}
+    .muted{color:var(--mc-muted)}
+    ul.checks{list-style:none;padding:0;margin:.5rem 0 0}
+    ul.checks li{display:flex;gap:.5rem;margin:.35rem 0}
+    .chip{display:inline-block;border:1px solid var(--mc-border);border-radius:999px;padding:.35rem .65rem;font-size:.875rem;margin:.25rem .35rem 0 0;background:#fff}
+
+    /* Timeline */
+    .timeline{position:relative;margin-top:1.25rem}
+    .timeline::before{content:"";position:absolute;left:16px;top:0;bottom:0;width:2px;background:var(--mc-border)}
+    .step{position:relative;padding-left:48px;margin-bottom:1rem}
+    .step::before{content:"";position:absolute;left:8px;top:.2rem;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--mc-primary)}
+
+    /* Table */
+    table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid var(--mc-border);border-radius:var(--radius)}
+    th,td{padding:.85rem 1rem;text-align:left;border-bottom:1px solid var(--mc-border)}
+    thead th{background:#f1f5f9;color:#0f172a}
+    tbody tr:hover{background:#f9fafb}
+
+    /* FAQ */
+    details{border:1px solid var(--mc-border);border-radius:12px;padding:1rem;background:#fff}
+    details+details{margin-top:.75rem}
+    summary{cursor:pointer;font-weight:700;color:var(--mc-dark)}
+
+    /* CTA */
+    .cta{background:linear-gradient(135deg,var(--mc-primary),#34aadc);color:#fff;border-radius:calc(var(--radius) * 1.25);padding:2rem;display:grid;gap:1rem;align-items:center}
+    .cta .actions{display:flex;gap:.75rem;flex-wrap:wrap}
+    .btn{display:inline-block;padding:.75rem 1.1rem;border-radius:12px;border:1px solid transparent;font-weight:700}
+    .btn.primary{background:#fff;color:#0f172a}
+    .btn.ghost{border-color:rgba(255,255,255,.6);color:#fff}
+    .btn.ghost:hover{background:rgba(255,255,255,.1)}
+
+    /* Footer */
+    footer{border-top:1px solid var(--mc-border);padding:2rem 0;color:var(--mc-muted)}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="logo" aria-hidden="true"></span>
+        <span>MakroCare</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#services">Services</a>
+        <a href="#compliance">Compliance</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn" href="#contact">Get a Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container wrap">
+      <div>
+        <span class="badge" aria-label="Regulatory Ready">⚕️ eIFU Services for Devices</span>
+        <h1>Electronic Instructions for Use (eIFU), done right</h1>
+        <p class="lead">Design, host, and maintain compliant electronic instructions across markets. Our team helps you reduce paper, cut costs, and keep labeling current—without adding risk.</p>
+        <ul class="checks" aria-label="Key outcomes">
+          <li>✅ MDR/IVDR‑aligned strategy</li>
+          <li>✅ Validated, audit‑ready hosting</li>
+          <li>✅ Translation & accessibility built‑in</li>
+        </ul>
+      </div>
+      <div class="card" aria-label="Highlights">
+        <h3>Why eIFU now?</h3>
+        <p class="muted">Simplify labeling operations while meeting regulatory expectations.</p>
+        <div class="grid cols-2">
+          <div>
+            <div class="icon" aria-hidden="true">📉</div>
+            <h3>Lower costs</h3>
+            <p>Minimize print, packaging, and rework with digital delivery.</p>
+          </div>
+          <div>
+            <div class="icon" aria-hidden="true">⚡</div>
+            <h3>Faster updates</h3>
+            <p>Publish controlled revisions globally, on your timeline.</p>
+          </div>
+          <div>
+            <div class="icon" aria-hidden="true">🛡️</div>
+            <h3>Traceable</h3>
+            <p>Version control, audit trail, and access logs for inspections.</p>
+          </div>
+          <div>
+            <div class="icon" aria-hidden="true">🌍</div>
+            <h3>Patient‑ready</h3>
+            <p>Accessible, localized content for HCPs and end‑users.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview -->
+  <section id="overview">
+    <div class="container grid cols-2">
+      <div>
+        <h2>What is eIFU?</h2>
+        <p>Electronic Instructions for Use (eIFU) deliver device instructions digitally instead of print. Done correctly, eIFU reduces labeling complexity while maintaining safety and usability. We help you plan, implement, and sustain compliant eIFU programs that fit your product risk class and markets.</p>
+        <div aria-label="Supported deliverables">
+          <span class="chip">IFU & DFU</span>
+          <span class="chip">SDS</span>
+          <span class="chip">Quick Guides</span>
+          <span class="chip">Brochures</span>
+          <span class="chip">Patient Leaflets</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Who we support</h3>
+        <table role="table" aria-label="Stakeholders we support">
+          <thead>
+            <tr><th>Function</th><th>Typical Needs</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Regulatory/QA</td><td>Compliance, controls, CAPA linkage</td></tr>
+            <tr><td>Labeling</td><td>Templates, artwork, change control</td></tr>
+            <tr><td>IT</td><td>Hosting validation, uptime, security</td></tr>
+            <tr><td>Marketing</td><td>Brand consistency, analytics</td></tr>
+            <tr><td>Clinical/Support</td><td>Usability, access, training</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <h2>Our eIFU services</h2>
+      <div class="grid cols-3" style="margin-top:1rem">
+        <div class="card">
+          <h3>Readiness & Strategy</h3>
+          <p>Gap assessment, risk analysis, and program roadmap aligned to MDR/IVDR, FDA, MHRA, and market rules.</p>
+          <ul class="checks">
+            <li>✅ Policy & SOP creation</li>
+            <li>✅ Risk/benefit justification</li>
+            <li>✅ Country applicability matrix</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Design & Content</h3>
+          <p>Template design, artwork updates, and content modularization to streamline translations and revisions.</p>
+          <ul class="checks">
+            <li>✅ Plain‑language optimization</li>
+            <li>✅ UDI & device mapping</li>
+            <li>✅ PDF/A & web formats</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Hosting & Validation</h3>
+          <p>Validated repositories or cloud portals with access control, watermarking, and audit trails.</p>
+          <ul class="checks">
+            <li>✅ IQ/OQ/PQ documentation</li>
+            <li>✅ Redundancy & uptime SLAs</li>
+            <li>✅ Security & GDPR controls</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Translations & Accessibility</h3>
+          <p>Multilingual IFUs with locale QA, readability checks, and WCAG‑conformant user experience.</p>
+          <ul class="checks">
+            <li>✅ 40+ languages</li>
+            <li>✅ Terminology management</li>
+            <li>✅ Screen‑reader friendly</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Change Control & Maintenance</h3>
+          <p>Release management, versioning, archival, and notifications to stakeholders and distributors.</p>
+          <ul class="checks">
+            <li>✅ Revision & supersession rules</li>
+            <li>✅ Distribution confirmation</li>
+            <li>✅ KPIs & dashboards</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Audit & Inspection Support</h3>
+          <p>Records, evidence packs, and inspection readiness for Notified Bodies and regulators.</p>
+          <ul class="checks">
+            <li>✅ DHF/DHR alignment</li>
+            <li>✅ Training records</li>
+            <li>✅ CAPA linkage</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compliance -->
+  <section id="compliance">
+    <div class="container grid cols-2">
+      <div>
+        <h2>Built for compliance</h2>
+        <p>Our approach aligns with EU MDR/IVDR allowances for eIFU, FDA expectations for electronic labeling, and applicable national rules. We implement controls for risk management, traceability, availability, and user access—essential for safe substitution of paper where permitted.</p>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Key controls</h3>
+            <ul class="checks">
+              <li>✅ Availability & uptime monitoring</li>
+              <li>✅ Version control & archival</li>
+              <li>✅ User access & audit logs</li>
+              <li>✅ Cybersecurity safeguards</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Documentation</h3>
+            <ul class="checks">
+              <li>✅ Procedures & work instructions</li>
+              <li>✅ Validation deliverables</li>
+              <li>✅ Risk assessments</li>
+              <li>✅ Market applicability matrix</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3>Regions & applicability (examples)</h3>
+        <table aria-label="Region examples">
+          <thead>
+            <tr><th>Region</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>EU (MDR/IVDR)</td><td>eIFU permitted for certain device categories with defined controls.</td></tr>
+            <tr><td>US (FDA)</td><td>Electronic labeling accepted in specific contexts; risk‑based approach.</td></tr>
+            <tr><td>UK (MHRA)</td><td>Generally follows EU principles with local guidance.</td></tr>
+            <tr><td>RoW</td><td>Case‑by‑case evaluation; country matrix maintained.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process">
+    <div class="container">
+      <h2>How we work</h2>
+      <div class="timeline">
+        <div class="step">
+          <h3>1) Discovery</h3>
+          <p>Portfolio review, risk profile, markets, and current labeling landscape.</p>
+        </div>
+        <div class="step">
+          <h3>2) Design</h3>
+          <p>Define hosting model, templates, languages, and validation scope.</p>
+        </div>
+        <div class="step">
+          <h3>3) Implement</h3>
+          <p>Build repository/portal, migrate content, set up controls, and train users.</p>
+        </div>
+        <div class="step">
+          <h3>4) Validate</h3>
+          <p>Execute IQ/OQ/PQ, document results, and prepare inspection evidence.</p>
+        </div>
+        <div class="step">
+          <h3>5) Operate</h3>
+          <p>Run change control, translations, monitoring, and periodic reviews.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="container cta" id="contact" aria-label="Contact CTA">
+    <div>
+      <h2>Ready to modernize your IFU program?</h2>
+      <p>Tell us about your devices and markets. We’ll propose a pragmatic eIFU roadmap with timelines, validation scope, and cost options.</p>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="mailto:info@makrocare.com?subject=eIFU%20Services%20Inquiry">Email Us</a>
+      <a class="btn ghost" href="#" aria-label="Download capabilities deck">Download Deck</a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <h2>Frequently asked questions</h2>
+      <details>
+        <summary>Can eIFU fully replace paper IFU?</summary>
+        <p>It depends on device category and market rules. We’ll build a country applicability matrix and define when paper must be supplied on request or in the packaging.</p>
+      </details>
+      <details>
+        <summary>How do you ensure users can always access the latest IFU?</summary>
+        <p>We implement availability controls (uptime SLAs, redundancy), clear versioning, and easy lookup via device/UDI, plus archival of superseded versions.</p>
+      </details>
+      <details>
+        <summary>What about languages and accessibility?</summary>
+        <p>We support 40+ languages, glossary management, readability checks, and WCAG‑conformant experiences including screen‑reader support and text alternatives.</p>
+      </details>
+      <details>
+        <summary>What validation evidence is provided?</summary>
+        <p>Complete IQ/OQ/PQ documentation, risk assessments, SOPs/WIs, test protocols/reports, and change control records—ready for audits and inspections.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p><strong>MakroCare</strong> — eIFU Services for Medical Devices</p>
+      <p class="muted">© <span id="y"></span> MakroCare. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Small inline script just for the year; remove if not desired. -->
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+
+  <!-- Optional: Basic JSON‑LD FAQ schema (non‑executing for SEO; safe in HTML) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"Can eIFU fully replace paper IFU?","acceptedAnswer":{"@type":"Answer","text":"It depends on device category and market rules. We’ll build a country applicability matrix and define when paper must be supplied on request or in the packaging."}},
+      {"@type":"Question","name":"How do you ensure users can always access the latest IFU?","acceptedAnswer":{"@type":"Answer","text":"We implement availability controls (uptime SLAs, redundancy), clear versioning, and easy lookup via device/UDI, plus archival of superseded versions."}},
+      {"@type":"Question","name":"What about languages and accessibility?","acceptedAnswer":{"@type":"Answer","text":"We support 40+ languages, glossary management, readability checks, and WCAG‑conformant experiences including screen‑reader support and text alternatives."}},
+      {"@type":"Question","name":"What validation evidence is provided?","acceptedAnswer":{"@type":"Answer","text":"Complete IQ/OQ/PQ documentation, risk assessments, SOPs/WIs, test protocols/reports, and change control records—ready for audits and inspections."}}
+    ]
+  }
+  </script>
+</body>
+</html>
